@@ -33,7 +33,7 @@ It cannot swap planet blocks. The EOH controller slot does not accept automation
    - a Fluid Discretizer
    - a free crafting CPU. The default settings need about 8 MB (1 byte per 1000 L); lower `maxPerRequest` for less.
 4. Turn blocking mode off in the interface.
-5. Copy the `eoh` folder to `/home/eoh` on the computer.
+5. Put the program on the computer, see [Install and update](#install-and-update).
 6. Edit `config.lua`. Set `batchSize` to the capacity of your input hatch or less. If you have no Inventory
    Controller Upgrade, also set `planet`.
 7. Start it:
@@ -42,6 +42,21 @@ It cannot swap planet blocks. The EOH controller slot does not accept automation
        main
 
 To start it on boot, add those two lines to `/home/.shrc`.
+
+## Install and update
+
+With an Internet Card (the GitHub repository must be public):
+
+    cd /home
+    wget https://raw.githubusercontent.com/Cethannel/gtnh_open_computers/master/eoh-install.lua
+    eoh-install
+
+To update, quit the program and run `eoh-install` again. It keeps your `config.lua` and saves the current defaults as
+`config.default.lua`. GitHub can take a few minutes to serve a new push. To install from a fork or another branch, use
+`eoh-install USER/REPO BRANCH`.
+
+Without an Internet Card, copy the `eoh` folder into the disk's folder in the world save:
+`saves/<world>/opencomputers/<disk address>/home/eoh`.
 
 ## Use
 
@@ -71,3 +86,4 @@ Filling moves at most about one `batchSize` per second per hatch, so a bigger ha
 `tests/run.lua` simulates the EOH, its hatch and AE2, including random restarts and failing components:
 
     lua tests/run.lua
+    lua tests/installer.lua
